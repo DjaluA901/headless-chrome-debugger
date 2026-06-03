@@ -1,0 +1,70 @@
+{
+  "type": "module",
+  "name": "headless-chrome-debugger",
+  "displayName": "headless-chrome-debugger",
+  "description": "Capture screenshots, performance traces, and console logs using headless Chrome.",
+  "version": "0.0.1",
+  "publisher": "DjaluA",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "headless-chrome.captureScreenshot",
+        "title": "Headless Chrome: Capture Screenshot"
+      },
+      {
+        "command": "headless-chrome.getConsoleLogs",
+        "title": "Headless Chrome: Get Console Logs"
+      }
+    ],
+    "configuration": {
+      "title": "Headless Chrome Debugger",
+      "properties": {
+        "headlessChrome.defaultUrl": {
+          "type": "string",
+          "default": "https://example.com",
+          "description": "Default URL to use when none is provided"
+        },
+        "headlessChrome.screenshotPath": {
+          "type": "string",
+          "default": "${workspaceFolder}/screenshot.png",
+          "description": "Path to save screenshots"
+        },
+        "headlessChrome.tracePath": {
+          "type": "string",
+          "default": "${workspaceFolder}/trace.json",
+          "description": "Path to save performance traces"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.1.0"
+  }
+}
